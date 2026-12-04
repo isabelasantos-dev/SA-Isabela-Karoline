@@ -5,18 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistema Escolar — Gestão de Alunos</title>
 
-    <!-- Fonte moderna Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- CONEXÃO COM CSS EXTERNO -->
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-
-    <!-- Tailwind CSS para layout responsivo e utilitários rápidos -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Estilos Semânticos Organizados -->
     <style>
         :root {
             --cor-primaria: #2563eb;
@@ -24,8 +18,6 @@
             --cor-secundaria: #475569;
             --cor-sucesso: #16a34a;
             --cor-sucesso-bg: #dcfce7;
-            --cor-alerta: #d97706;
-            --cor-alerta-bg: #fef3c7;
             --cor-perigo: #dc2626;
             --cor-perigo-bg: #fee2e2;
             --cor-neutro-bg: #f8fafc;
@@ -36,30 +28,24 @@
             --raio-borda: 12px;
             --sombra-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
         }
-
         body {
             font-family: 'Inter', sans-serif;
             background-color: var(--cor-neutro-bg);
             color: var(--cor-texto-principal);
             margin: 0;
             padding: 0;
-            -webkit-font-smoothing: antialiased;
         }
-
         .app-header {
             background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
             color: #ffffff;
             box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
         }
-
         .card-painel {
             background-color: var(--cor-card-bg);
             border: 1px solid var(--cor-borda);
             border-radius: var(--raio-borda);
             box-shadow: var(--sombra-card);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-
         .nav-aba {
             border-radius: 10px;
             font-weight: 500;
@@ -67,246 +53,130 @@
             transition: all 0.2s ease;
             cursor: pointer;
         }
-
-        .nav-aba:hover {
-            background-color: #eff6ff;
-            color: var(--cor-primaria);
-        }
-
-        .nav-aba.ativa {
-            background-color: var(--cor-primaria);
-            color: #ffffff;
-            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
-        }
-
-        .campo-label {
-            display: block;
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: var(--cor-texto-principal);
-            margin-bottom: 0.375rem;
-        }
-
-        .campo-input {
-            width: 100%;
-            padding: 0.625rem 0.875rem;
-            border: 1px solid var(--cor-borda);
-            border-radius: 8px;
-            font-size: 0.95rem;
-            background-color: #ffffff;
-            color: var(--cor-texto-principal);
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-
-        .campo-input:focus {
-            outline: none;
-            border-color: var(--cor-primaria);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-        }
-
-        .btn-primario {
-            background-color: var(--cor-primaria);
-            color: #ffffff;
-            font-weight: 600;
-            padding: 0.65rem 1.25rem;
-            border-radius: 8px;
-            transition: background-color 0.2s, transform 0.1s;
-            cursor: pointer;
-        }
-
-        .btn-primario:hover {
-            background-color: var(--cor-primaria-hover);
-        }
-
-        .btn-primario:active {
-            transform: scale(0.98);
-        }
-
-        .btn-secundario {
-            background-color: #f1f5f9;
-            color: var(--cor-texto-principal);
-            border: 1px solid var(--cor-borda);
-            font-weight: 500;
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            transition: background-color 0.2s;
-            cursor: pointer;
-        }
-
-        .btn-secundario:hover {
-            background-color: #e2e8f0;
-        }
-
-        .btn-perigo {
-            background-color: var(--cor-perigo);
-            color: #ffffff;
-            font-weight: 600;
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            transition: background-color 0.2s;
-            cursor: pointer;
-        }
-
-        .btn-perigo:hover {
-            background-color: #b91c1c;
-        }
-
-        .badge-status {
-            display: inline-flex;
-            align-items: center;
-            padding: 0.25rem 0.65rem;
-            border-radius: 9999px;
-            font-size: 0.75rem;
-            font-weight: 600;
-        }
-
-        .badge-aprovado {
-            background-color: var(--cor-sucesso-bg);
-            color: var(--cor-sucesso);
-        }
-
-        .badge-abaixo {
-            background-color: var(--cor-perigo-bg);
-            color: var(--cor-perigo);
-        }
-
-        .badge-sem-notas {
-            background-color: #f1f5f9;
-            color: var(--cor-secundaria);
-        }
-
-        @keyframes deslizarEntrada {
-            from {
-                opacity: 0;
-                transform: translateY(12px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .notificacao-toast {
-            animation: deslizarEntrada 0.25s ease-out forwards;
-        }
+        .nav-aba:hover { background-color: #eff6ff; color: var(--cor-primaria); }
+        .nav-aba.ativa { background-color: var(--cor-primaria); color: #ffffff; }
+        .campo-label { display: block; font-size: 0.875rem; font-weight: 600; color: var(--cor-texto-principal); margin-bottom: 0.375rem; }
+        .campo-input { width: 100%; padding: 0.625rem 0.875rem; border: 1px solid var(--cor-borda); border-radius: 8px; font-size: 0.95rem; background: #fff; color: var(--cor-texto-principal); }
+        .campo-input:focus { outline: none; border-color: var(--cor-primaria); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+        .btn-primario { background-color: var(--cor-primaria); color: #fff; font-weight: 600; padding: 0.65rem 1.25rem; border-radius: 8px; cursor: pointer; transition: 0.2s; }
+        .btn-primario:hover { background-color: var(--cor-primaria-hover); }
+        .btn-secundario { background-color: #f1f5f9; color: var(--cor-texto-principal); border: 1px solid var(--cor-borda); font-weight: 500; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; }
+        .btn-secundario:hover { background-color: #e2e8f0; }
+        .badge-status { display: inline-flex; align-items: center; padding: 0.25rem 0.65rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; }
+        .badge-aprovado { background-color: var(--cor-sucesso-bg); color: var(--cor-sucesso); }
+        .badge-abaixo { background-color: var(--cor-perigo-bg); color: var(--cor-perigo); }
+        .badge-sem-notas { background-color: #f1f5f9; color: var(--cor-secundaria); }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
+
+    <!-- TELA DE LOGIN / CADASTRO (Bloqueio de Segurança Inicial) -->
+    <div id="tela-login" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-8 shadow-2xl border border-slate-200">
+            <div class="text-center mb-6">
+                <div class="bg-blue-600 text-white w-12 h-12 rounded-xl mx-auto flex items-center justify-center text-xl font-bold mb-3">🔒</div>
+                <h2 id="titulo-auth" class="text-xl font-bold text-slate-800">Acesso Restrito ao Professor</h2>
+                <p id="subtitulo-auth" class="text-sm text-slate-500 mt-1">Entre com sua conta para gerenciar as turmas</p>
+            </div>
+
+            <form id="form-auth" onsubmit="handleAuth(event)" class="space-y-4">
+                <div>
+                    <label class="campo-label">Nome de Usuário</label>
+                    <input type="text" id="auth-usuario" required class="campo-input" placeholder="Ex.: professor">
+                </div>
+                <div>
+                    <label class="campo-label">Senha</label>
+                    <input type="password" id="auth-senha" required class="campo-input" placeholder="Sua senha">
+                </div>
+                <div class="pt-2">
+                    <button type="submit" id="btn-auth-submit" class="w-full btn-primario py-2.5">Entrar no Sistema</button>
+                </div>
+            </form>
+
+            <div class="mt-6 text-center border-t border-slate-100 pt-4">
+                <p id="texto-alternar-auth" class="text-sm text-slate-600">
+                    Não tem uma conta? 
+                    <button type="button" onclick="alternarModoAuth()" class="text-blue-600 font-semibold hover:underline">Cadastre-se</button>
+                </p>
+                <div class="mt-3">
+                    <button type="button" onclick="alert('Caso tenha esquecido sua senha, cadastre um novo usuário utilizando o link acima ou contate o administrador do sistema para redefinir o acesso no banco de dados.')" class="text-xs text-slate-400 hover:underline">
+                        Esqueceu a senha / Recuperar acesso?
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- CABEÇALHO DO SISTEMA -->
     <header class="app-header py-5 px-4 sm:px-8">
         <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div class="flex items-center gap-3">
                 <div class="bg-white/15 p-2.5 rounded-xl backdrop-blur-sm">
-                    <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                    </svg>
+                    <span class="text-xl">🎓</span>
                 </div>
                 <div>
                     <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Sistema Escolar</h1>
-                    <p class="text-xs sm:text-sm text-blue-100">Controle de Alunos, Notas e Frequência</p>
+                    <p class="text-xs sm:text-sm text-blue-100" id="usuario-logado-txt">Controle de Alunos, Notas e Frequência</p>
                 </div>
+            </div>
+            <div>
+                <button type="button" onclick="realizarLogout()" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold py-2 px-4 rounded-lg transition border border-white/20">
+                    Sair da Conta (Logout)
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- ÁREA DE FEEDBACK / NOTIFICAÇÕES -->
     <div id="container-notificacoes" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
 
     <!-- CONTEÚDO PRINCIPAL -->
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-6">
-
-        <!-- MENU DE NAVEGAÇÃO -->
         <nav aria-label="Menu principal" class="card-painel p-2 mb-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
-            <button type="button" data-aba="consultar" onclick="alternarAba('consultar')" class="nav-aba ativa py-2.5 px-3 text-sm flex items-center justify-center gap-2">
-                <span>📋</span> Consultar Alunos
-            </button>
-            <button type="button" data-aba="cadastrar" onclick="alternarAba('cadastrar')" class="nav-aba py-2.5 px-3 text-sm flex items-center justify-center gap-2">
-                <span>👤</span> Cadastrar Aluno
-            </button>
-            <button type="button" data-aba="notas" onclick="alternarAba('notas')" class="nav-aba py-2.5 px-3 text-sm flex items-center justify-center gap-2">
-                <span>📝</span> Adicionar Nota
-            </button>
-            <button type="button" data-aba="frequencia" onclick="alternarAba('frequencia')" class="nav-aba py-2.5 px-3 text-sm flex items-center justify-center gap-2">
-                <span>📅</span> Frequência
-            </button>
-            <button type="button" data-aba="gerenciar" onclick="alternarAba('gerenciar')" class="nav-aba py-2.5 px-3 text-sm flex items-center justify-center gap-2 col-span-2 sm:col-span-1">
-                <span>⚙️</span> Editar / Remover
-            </button>
+            <button type="button" data-aba="consultar" onclick="alternarAba('consultar')" class="nav-aba ativa py-2.5 px-3 text-sm flex items-center justify-center gap-2"><span>📋</span> Consultar Alunos</button>
+            <button type="button" data-aba="cadastrar" onclick="alternarAba('cadastrar')" class="nav-aba py-2.5 px-3 text-sm flex items-center justify-center gap-2"><span>👤</span> Cadastrar Aluno</button>
+            <button type="button" data-aba="notas" onclick="alternarAba('notas')" class="nav-aba py-2.5 px-3 text-sm flex items-center justify-center gap-2"><span>📝</span> Adicionar Nota</button>
+            <button type="button" data-aba="frequencia" onclick="alternarAba('frequencia')" class="nav-aba py-2.5 px-3 text-sm flex items-center justify-center gap-2"><span>📅</span> Frequência</button>
+            <button type="button" data-aba="gerenciar" onclick="alternarAba('gerenciar')" class="nav-aba py-2.5 px-3 text-sm flex items-center justify-center gap-2 col-span-2 sm:col-span-1"><span>⚙️</span> Editar / Remover</button>
         </nav>
 
-        <!-- SEÇÃO 1: CONSULTAR ALUNOS -->
+        <!-- SEÇÃO 1: CONSULTAR -->
         <section id="secao-consultar" class="secao-conteudo space-y-6">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div class="card-painel p-4 flex items-center justify-between">
-                    <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total de Alunos</p>
-                        <p id="stat-total-alunos" class="text-2xl font-bold text-slate-800 mt-1">0</p>
-                    </div>
+                    <div><p class="text-xs font-semibold uppercase text-slate-500">Total de Alunos</p><p id="stat-total-alunos" class="text-2xl font-bold text-slate-800 mt-1">0</p></div>
                     <span class="text-2xl bg-blue-50 p-3 rounded-xl">🎓</span>
                 </div>
                 <div class="card-painel p-4 flex items-center justify-between">
-                    <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Aprovados (Média ≥ 6,0)</p>
-                        <p id="stat-aprovados" class="text-2xl font-bold text-green-600 mt-1">0</p>
-                    </div>
+                    <div><p class="text-xs font-semibold uppercase text-slate-500">Aprovados (≥ 6,0)</p><p id="stat-aprovados" class="text-2xl font-bold text-green-600 mt-1">0</p></div>
                     <span class="text-2xl bg-green-50 p-3 rounded-xl">✅</span>
                 </div>
                 <div class="card-painel p-4 flex items-center justify-between">
-                    <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Turmas Ativas</p>
-                        <p id="stat-turmas" class="text-2xl font-bold text-indigo-600 mt-1">0</p>
-                    </div>
+                    <div><p class="text-xs font-semibold uppercase text-slate-500">Turmas Ativas</p><p id="stat-turmas" class="text-2xl font-bold text-indigo-600 mt-1">0</p></div>
                     <span class="text-2xl bg-indigo-50 p-3 rounded-xl">🏫</span>
                 </div>
             </div>
-
             <div class="card-painel p-5">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                    <div class="flex-1">
-                        <label for="filtro-turma" class="campo-label">Filtrar por Turma</label>
-                        <div class="flex flex-col sm:flex-row gap-2">
-                            <input type="text" id="filtro-turma" placeholder="Digite o nome da turma (ex.: 8º Ano A) ou deixe vazio..." class="campo-input" oninput="renderizarListaAlunos()">
-                            <button type="button" onclick="limparFiltroConsulta()" class="btn-secundario whitespace-nowrap">Listar Todos</button>
-                        </div>
-                    </div>
+                <label for="filtro-turma" class="campo-label">Filtrar por Turma</label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="filtro-turma" placeholder="Digite a turma..." class="campo-input" oninput="renderizarListaAlunos()">
+                    <button type="button" onclick="limparFiltroConsulta()" class="btn-secundario whitespace-nowrap">Listar Todos</button>
                 </div>
             </div>
-
             <div id="lista-alunos-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </section>
 
         <!-- SEÇÃO 2: CADASTRAR ALUNO -->
         <section id="secao-cadastrar" class="secao-conteudo hidden">
             <div class="card-painel p-6 max-w-2xl mx-auto">
-                <div class="border-b border-slate-200 pb-4 mb-5">
-                    <h2 class="text-lg font-bold text-slate-800">Cadastrar Novo Aluno</h2>
-                    <p class="text-sm text-slate-500">Preencha os dados obrigatórios.</p>
-                </div>
-
+                <h2 class="text-lg font-bold text-slate-800 mb-1">Cadastrar Novo Aluno</h2>
+                <p class="text-sm text-slate-500 mb-5">Preencha os dados (não são aceitos apenas pontos, vírgulas ou números).</p>
                 <form id="form-cadastrar-aluno" onsubmit="handleCadastrarAluno(event)" class="space-y-4">
-                    <div>
-                        <label for="cad-nome" class="campo-label">Nome completo do aluno *</label>
-                        <input type="text" id="cad-nome" maxlength="100" required placeholder="Ex.: Maria Clara Silva" class="campo-input">
-                    </div>
-
+                    <div><label class="campo-label">Nome completo do aluno *</label><input type="text" id="cad-nome" required placeholder="Ex.: Maria Clara" class="campo-input"></div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label for="cad-idade" class="campo-label">Idade (6 a 17 anos) *</label>
-                            <input type="number" id="cad-idade" min="6" max="17" step="1" required placeholder="Ex.: 14" class="campo-input">
-                        </div>
-
-                        <div>
-                            <label for="cad-turma" class="campo-label">Turma *</label>
-                            <input type="text" id="cad-turma" maxlength="50" required placeholder="Ex.: 9º Ano B" class="campo-input">
-                        </div>
+                        <div><label class="campo-label">Idade (6 a 17) *</label><input type="number" id="cad-idade" min="6" max="17" required class="campo-input"></div>
+                        <div><label class="campo-label">Turma *</label><input type="text" id="cad-turma" required placeholder="Ex.: 9º Ano B" class="campo-input"></div>
                     </div>
-
-                    <div class="pt-3 flex items-center justify-end gap-3">
-                        <button type="reset" class="btn-secundario">Limpar Campos</button>
-                        <button type="submit" class="btn-primario">Salvar Cadastro</button>
-                    </div>
+                    <div class="pt-3 flex justify-end gap-3"><button type="reset" class="btn-secundario">Limpar</button><button type="submit" class="btn-primario">Salvar Cadastro</button></div>
                 </form>
             </div>
         </section>
@@ -314,40 +184,20 @@
         <!-- SEÇÃO 3: ADICIONAR NOTA -->
         <section id="secao-notas" class="secao-conteudo hidden">
             <div class="card-painel p-6 max-w-2xl mx-auto">
-                <div class="border-b border-slate-200 pb-4 mb-5">
-                    <h2 class="text-lg font-bold text-slate-800">Adicionar Nota e Ver Média</h2>
-                    <p class="text-sm text-slate-500">Selecione o aluno e lance uma nota entre 0 e 10.</p>
-                </div>
-
+                <h2 class="text-lg font-bold text-slate-800 mb-1">Adicionar Nota e Disciplina</h2>
+                <p class="text-sm text-slate-500 mb-5">A disciplina/descrição deve conter texto válido.</p>
                 <form id="form-adicionar-nota" onsubmit="handleAdicionarNota(event)" class="space-y-4">
                     <div>
-                        <label for="nota-aluno-select" class="campo-label">Selecione o Aluno *</label>
-                        <select id="nota-aluno-select" required class="campo-input" onchange="atualizarPreviaMediaNota()">
-                            <option value="">-- Escolha um aluno --</option>
-                        </select>
+                        <label class="campo-label">Selecione o Aluno *</label>
+                        <select id="nota-aluno-select" required class="campo-input" onchange="atualizarPreviaMediaNota()"><option value="">-- Escolha --</option></select>
                     </div>
-
-                    <div id="previa-media-box" class="hidden bg-slate-50 border border-slate-200 rounded-lg p-3.5 text-sm flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <span class="text-slate-500">Média atual:</span>
-                            <strong id="previa-media-valor" class="text-slate-800 ml-1">--</strong>
-                        </div>
+                    <div id="previa-media-box" class="hidden bg-slate-50 border p-3.5 rounded-lg text-sm flex justify-between">
+                        <span>Média atual: <strong id="previa-media-valor">--</strong></span>
                         <span id="previa-media-status" class="badge-status badge-sem-notas">Sem notas</span>
                     </div>
-
-                    <div>
-                        <label for="nota-descricao" class="campo-label">Disciplina / Avaliação *</label>
-                        <input type="text" id="nota-descricao" maxlength="80" required placeholder="Ex.: Matemática - Prova 1" class="campo-input">
-                    </div>
-
-                    <div>
-                        <label for="nota-valor" class="campo-label">Nota (0 a 10) *</label>
-                        <input type="text" id="nota-valor" inputmode="decimal" required placeholder="Ex.: 7,5 ou 8.0" class="campo-input">
-                    </div>
-
-                    <div class="pt-3 flex items-center justify-end">
-                        <button type="submit" class="btn-primario">Registrar Nota</button>
-                    </div>
+                    <div><label class="campo-label">Disciplina / Avaliação (Ex: Matemática - Prova) *</label><input type="text" id="nota-descricao" required class="campo-input"></div>
+                    <div><label class="campo-label">Nota (0 a 10) *</label><input type="text" id="nota-valor" inputmode="decimal" required class="campo-input" placeholder="Ex.: 8.5"></div>
+                    <div class="pt-3 flex justify-end"><button type="submit" class="btn-primario">Registrar Nota</button></div>
                 </form>
             </div>
         </section>
@@ -355,423 +205,279 @@
         <!-- SEÇÃO 4: FREQUÊNCIA -->
         <section id="secao-frequencia" class="secao-conteudo hidden">
             <div class="card-painel p-6 max-w-2xl mx-auto">
-                <div class="border-b border-slate-200 pb-4 mb-5">
-                    <h2 class="text-lg font-bold text-slate-800">Registrar Presença ou Falta</h2>
-                    <p class="text-sm text-slate-500">Controle de frequência diária.</p>
-                </div>
-
+                <h2 class="text-lg font-bold text-slate-800 mb-1">Registrar Presença ou Falta</h2>
                 <form id="form-registrar-frequencia" onsubmit="handleRegistrarFrequencia(event)" class="space-y-4">
-                    <div>
-                        <label for="freq-aluno-select" class="campo-label">Selecione o Aluno *</label>
-                        <select id="freq-aluno-select" required class="campo-input" onchange="atualizarPreviaFrequencia()">
-                            <option value="">-- Escolha um aluno --</option>
-                        </select>
-                    </div>
-
-                    <div id="previa-freq-box" class="hidden bg-slate-50 border border-slate-200 rounded-lg p-3.5 text-sm">
-                        <span class="text-slate-600">Frequência acumulada: </span>
-                        <strong id="previa-freq-texto" class="text-slate-800">--</strong>
-                    </div>
-
+                    <div><label class="campo-label">Aluno *</label><select id="freq-aluno-select" required class="campo-input" onchange="atualizarPreviaFrequencia()"><option value="">-- Escolha --</option></select></div>
+                    <div id="previa-freq-box" class="hidden bg-slate-50 border p-3.5 rounded-lg text-sm">Frequência acumulada: <strong id="previa-freq-texto">--</strong></div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div><label class="campo-label">Data *</label><input type="date" id="freq-data" required class="campo-input"></div>
                         <div>
-                            <label for="freq-data" class="campo-label">Data da Aula (AAAA-MM-DD) *</label>
-                            <input type="date" id="freq-data" required class="campo-input">
-                        </div>
-
-                        <div>
-                            <label class="campo-label">Situação na Chamada *</label>
+                            <label class="campo-label">Situação *</label>
                             <div class="grid grid-cols-2 gap-2 pt-0.5">
-                                <label class="flex items-center justify-center gap-2 border border-slate-200 rounded-lg p-2.5 cursor-pointer hover:bg-green-50 font-medium text-sm transition">
-                                    <input type="radio" name="freq-situacao" value="P" checked class="accent-green-600">
-                                    <span>P — Presente</span>
-                                </label>
-                                <label class="flex items-center justify-center gap-2 border border-slate-200 rounded-lg p-2.5 cursor-pointer hover:bg-red-50 font-medium text-sm transition">
-                                    <input type="radio" name="freq-situacao" value="F" class="accent-red-600">
-                                    <span>F — Falta</span>
-                                </label>
+                                <label class="flex items-center justify-center gap-2 border p-2.5 rounded-lg cursor-pointer hover:bg-green-50 text-sm"><input type="radio" name="freq-situacao" value="P" checked> Presente</label>
+                                <label class="flex items-center justify-center gap-2 border p-2.5 rounded-lg cursor-pointer hover:bg-red-50 text-sm"><input type="radio" name="freq-situacao" value="F"> Falta</label>
                             </div>
                         </div>
                     </div>
-
-                    <div class="pt-3 flex items-center justify-end">
-                        <button type="submit" class="btn-primario">Salvar Chamada</button>
-                    </div>
+                    <div class="pt-3 flex justify-end"><button type="submit" class="btn-primario">Salvar Chamada</button></div>
                 </form>
             </div>
         </section>
 
-        <!-- SEÇÃO 5: GERENCIAR / EDITAR / REMOVER -->
+        <!-- SEÇÃO 5: GERENCIAR -->
         <section id="secao-gerenciar" class="secao-conteudo hidden space-y-6">
             <div class="card-painel p-6 max-w-3xl mx-auto">
-                <div class="border-b border-slate-200 pb-4 mb-5">
-                    <h2 class="text-lg font-bold text-slate-800">Editar / Remover Notas e Gerenciar Aluno</h2>
-                    <p class="text-sm text-slate-500">Selecione um aluno para corrigir notas ou removê-lo.</p>
-                </div>
-
-                <div class="mb-6">
-                    <label for="ger-aluno-select" class="campo-label">Selecione o Aluno</label>
-                    <select id="ger-aluno-select" class="campo-input" onchange="renderizarPainelGerenciamento()">
-                        <option value="">-- Escolha um aluno para gerenciar --</option>
-                    </select>
-                </div>
-
+                <h2 class="text-lg font-bold text-slate-800 mb-4">Gerenciar Alunos e Notas</h2>
+                <div class="mb-6"><label class="campo-label">Selecione o Aluno</label><select id="ger-aluno-select" class="campo-input" onchange="renderizarPainelGerenciamento()"><option value="">-- Escolha --</option></select></div>
                 <div id="painel-gerenciamento-detalhes" class="hidden space-y-6">
-                    <div>
-                        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">Notas Lançadas</h3>
-                        <div id="ger-lista-notas" class="space-y-2.5"></div>
-                    </div>
-
-                    <div class="border-t border-slate-200 pt-5">
-                        <div class="bg-red-50 border border-red-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div>
-                                <h4 class="text-sm font-bold text-red-800">Remover Aluno do Sistema</h4>
-                                <p class="text-xs text-red-600 mt-0.5">Apaga permanentemente o cadastro, notas e frequências.</p>
-                            </div>
-                            <button type="button" onclick="abrirModalConfirmacaoRemoverAluno()" class="btn-perigo whitespace-nowrap text-sm">
-                                Remover Aluno
-                            </button>
-                        </div>
+                    <div><h3 class="text-sm font-bold uppercase text-slate-500 mb-3">Notas</h3><div id="ger-lista-notas" class="space-y-2.5"></div></div>
+                    <div class="border-t pt-5 flex justify-between items-center bg-red-50 p-4 rounded-xl border-red-200">
+                        <div><h4 class="text-sm font-bold text-red-800">Remover Aluno</h4><p class="text-xs text-red-600">Apaga permanentemente os registros.</p></div>
+                        <button type="button" onclick="abrirModalConfirmacaoRemoverAluno()" class="bg-red-600 hover:bg-red-700 text-white font-semibold text-xs py-2 px-4 rounded-lg">Remover</button>
                     </div>
                 </div>
             </div>
         </section>
-
     </main>
 
-    <!-- MODAL DE CONFIRMAÇÃO -->
-    <div id="modal-confirmacao" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
-            <h3 id="modal-titulo" class="text-lg font-bold text-slate-800">Confirmar Ação</h3>
-            <p id="modal-mensagem" class="text-sm text-slate-600 mt-2">Tem certeza?</p>
-            <div class="mt-6 flex items-center justify-end gap-3">
-                <button type="button" onclick="fecharModalConfirmacao()" class="btn-secundario text-sm">Cancelar</button>
-                <button type="button" id="modal-btn-confirmar" class="btn-perigo text-sm">Confirmar</button>
-            </div>
+    <!-- MODAIS -->
+    <div id="modal-confirmacao" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+            <h3 id="modal-titulo" class="text-lg font-bold text-slate-800">Confirmar</h3>
+            <p id="modal-mensagem" class="text-sm text-slate-600 mt-2"></p>
+            <div class="mt-6 flex justify-end gap-3"><button type="button" onclick="fecharModalConfirmacao()" class="btn-secundario text-sm">Cancelar</button><button type="button" id="modal-btn-confirmar" class="bg-red-600 text-white text-sm px-4 py-2 rounded-lg font-semibold">Confirmar</button></div>
         </div>
     </div>
 
-    <!-- MODAL DE EDIÇÃO DE NOTA -->
-    <div id="modal-editar-nota" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
-            <h3 class="text-lg font-bold text-slate-800">Corrigir Valor da Nota</h3>
-            <p id="modal-nota-descricao" class="text-sm text-slate-500 mt-1">Disciplina</p>
-            <div class="mt-4">
-                <label for="modal-nota-input" class="campo-label">Nova Nota (0 a 10)</label>
-                <input type="text" id="modal-nota-input" inputmode="decimal" class="campo-input" placeholder="Ex.: 8,5">
-            </div>
-            <div class="mt-6 flex items-center justify-end gap-3">
-                <button type="button" onclick="fecharModalEditarNota()" class="btn-secundario text-sm">Cancelar</button>
-                <button type="button" onclick="salvarEdicaoNota()" class="btn-primario text-sm">Salvar Alteração</button>
-            </div>
+    <div id="modal-editar-nota" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+            <h3 class="text-lg font-bold text-slate-800">Corrigir Nota</h3>
+            <p id="modal-nota-descricao" class="text-sm text-slate-500 mt-1"></p>
+            <div class="mt-4"><label class="campo-label">Nova Nota (0 a 10)</label><input type="text" id="modal-nota-input" class="campo-input"></div>
+            <div class="mt-6 flex justify-end gap-3"><button type="button" onclick="fecharModalEditarNota()" class="btn-secundario text-sm">Cancelar</button><button type="button" onclick="salvarEdicaoNota()" class="btn-primario text-sm">Salvar</button></div>
         </div>
     </div>
-        
-    <!-- RODAPÉ -->
-    <footer class="border-t border-slate-200 bg-white py-4 px-4 text-center text-xs text-slate-500">
-        Sistema Escolar • Gerenciado via Banco de Dados SQLite (<code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">escola.db</code>).
-    </footer>
 
-    <!-- LÓGICA JAVASCRIPT COM API DO BANCO DE DADOS -->
+    <footer class="border-t bg-white py-4 text-center text-xs text-slate-500">Sistema Escolar • SQLite</footer>
+
     <script>
-        const MEDIA_MINIMA = 6.0;
+        let modoRegistro = false;
         let alunos = [];
         let acaoConfirmacaoPendente = null;
         let idNotaEmEdicao = null;
 
+        async function verificarSessao() {
+            try {
+                const res = await fetch("/api/auth/verificar");
+                if (res.ok) {
+                    const dados = await res.json();
+                    document.getElementById("tela-login").classList.add("hidden");
+                    document.getElementById("usuario-logado-txt").textContent = `Professor(a): ${dados.usuario}`;
+                    carregarDados();
+                } else {
+                    document.getElementById("tela-login").classList.remove("hidden");
+                }
+            } catch (e) {
+                document.getElementById("tela-login").classList.remove("hidden");
+            }
+        }
+
+        function alternarModoAuth() {
+            modoRegistro = !modoRegistro;
+            document.getElementById("titulo-auth").textContent = modoRegistro ? "Cadastro de Novo Professor" : "Acesso Restrito ao Professor";
+            document.getElementById("subtitulo-auth").textContent = modoRegistro ? "Crie suas credenciais de acesso" : "Entre com sua conta para gerenciar as turmas";
+            document.getElementById("btn-auth-submit").textContent = modoRegistro ? "Cadastrar Conta" : "Entrar no Sistema";
+            document.getElementById("texto-alternar-auth").innerHTML = modoRegistro ? 
+                `Já tem uma conta? <button type="button" onclick="alternarModoAuth()" class="text-blue-600 font-semibold hover:underline">Entrar</button>` :
+                `Não tem uma conta? <button type="button" onclick="alternarModoAuth()" class="text-blue-600 font-semibold hover:underline">Cadastre-se</button>`;
+        }
+
+        async function handleAuth(event) {
+            event.preventDefault();
+            const usuario = document.getElementById("auth-usuario").value.trim();
+            const senha = document.getElementById("auth-senha").value.trim();
+            const endpoint = modoRegistro ? "/api/auth/registrar" : "/api/auth/login";
+
+            try {
+                const res = await fetch(endpoint, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ usuario, senha })
+                });
+                const dados = await res.json();
+                if (!res.ok) {
+                    mostrarNotificacao(dados.erro || "Erro na autenticação.", "erro");
+                    return;
+                }
+                if (modoRegistro) {
+                    mostrarNotificacao("Conta criada com sucesso! Faça login.", "sucesso");
+                    alternarModoAuth();
+                } else {
+                    mostrarNotificacao("Login bem-sucedido!", "sucesso");
+                    document.getElementById("tela-login").classList.add("hidden");
+                    carregarDados();
+                }
+            } catch (e) {
+                mostrarNotificacao("Erro de conexão.", "erro");
+            }
+        }
+
+        async function realizarLogout() {
+            await fetch("/api/auth/logout", { method: "POST" });
+            location.reload();
+        }
+
         async function carregarDados() {
             try {
                 const resposta = await fetch("/api/alunos");
-                if (!resposta.ok) throw new Error("Erro ao buscar dados");
+                if (resposta.status === 401) { location.reload(); return; }
+                if (!resposta.ok) throw new Error();
                 alunos = await resposta.json();
                 atualizarInterfaceCompleta();
             } catch (erro) {
-                console.error("Erro ao carregar dados:", erro);
-                mostrarNotificacao("Erro ao conectar com o banco de dados.", "erro");
+                mostrarNotificacao("Erro ao carregar dados do servidor.", "erro");
             }
         }
 
         function normalizar(texto) {
-            const limpo = String(texto).trim().replace(/\s+/g, " ");
-            return limpo.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+            return String(texto).trim().replace(/\s+/g, " ").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
         }
 
-        function calcularMedia(notasLista) {
-            if (!notasLista || notasLista.length === 0) return null;
-            const soma = notasLista.reduce((acc, item) => acc + item.valor, 0);
-            return soma / notasLista.length;
+        function validarTextoAlfabetico(str) {
+            const limpo = str.replace(/[\s.,\-_/\\()]+/g, '');
+            return limpo.length > 0 && !/^\d+$/.test(limpo) && /[a-zA-ZÀ-ÿ]/.test(str);
+        }
+
+        function calcularMedia(notas) {
+            if (!notas || notas.length === 0) return null;
+            return notas.reduce((acc, i) => acc + i.valor, 0) / notas.length;
         }
 
         function determinarSituacao(media) {
             if (media === null) return "Sem notas";
-            if (media >= MEDIA_MINIMA) return "Aprovado(a)";
-            return "Abaixo da média mínima";
+            return media >= 6.0 ? "Aprovado(a)" : "Abaixo da média";
         }
 
         function calcularFrequencia(chamadas) {
             const datas = Object.keys(chamadas || {});
-            const total = datas.length;
-            if (total === 0) {
-                return { total: 0, presentes: 0, percentual: null, texto: "Sem chamadas" };
-            }
+            if (datas.length === 0) return { texto: "Sem chamadas" };
             const presentes = Object.values(chamadas).filter(s => s === "P").length;
-            const percentual = (presentes / total) * 100;
-            return {
-                total,
-                presentes,
-                percentual,
-                texto: `${presentes}/${total} aulas (${percentual.toFixed(1)}%)`
-            };
-        }
-
-        function validarNota(entradaStr) {
-            const limpa = String(entradaStr).trim().replace(",", ".");
-            if (!limpa) return null;
-            const numero = Number(limpa);
-            if (!Number.isFinite(numero) || numero < 0 || numero > 10) return null;
-            return numero;
-        }
-
-        function validarDataISO(dataStr) {
-            if (!/^\d{4}-\d{2}-\d{2}$/.test(dataStr)) return false;
-            const [ano, mes, dia] = dataStr.split("-").map(Number);
-            const dataObj = new Date(Date.UTC(ano, mes - 1, dia));
-            return (
-                dataObj.getUTCFullYear() === ano &&
-                dataObj.getUTCMonth() === mes - 1 &&
-                dataObj.getUTCDate() === dia
-            );
+            return { texto: `${presentes}/${datas.length} aulas (${((presentes/datas.length)*100).toFixed(1)}%)` };
         }
 
         function mostrarNotificacao(mensagem, tipo = "sucesso") {
             const container = document.getElementById("container-notificacoes");
             const toast = document.createElement("div");
-
-            const estilos = {
-                sucesso: "bg-green-600 text-white border-green-700",
-                erro: "bg-red-600 text-white border-red-700",
-                aviso: "bg-amber-500 text-white border-amber-600"
-            };
-            const icones = { sucesso: "✓", erro: "✕", aviso: "!" };
-
-            toast.className = `notificacao-toast pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border text-sm font-medium ${estilos[tipo] || estilos.sucesso}`;
-            toast.innerHTML = `
-                <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-xs font-bold shrink-0">${icones[tipo]}</span>
-                <span class="flex-1">${mensagem}</span>
-            `;
-
+            const estilo = tipo === "erro" ? "bg-red-600 text-white" : "bg-green-600 text-white";
+            toast.className = `p-3 rounded-xl shadow-lg text-sm font-medium ${estilo}`;
+            toast.textContent = mensagem;
             container.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = "0";
-                toast.style.transition = "opacity 0.3s ease";
-                setTimeout(() => toast.remove(), 300);
-            }, 3800);
+            setTimeout(() => toast.remove(), 3500);
         }
 
         function alternarAba(nomeAba) {
-            document.querySelectorAll(".nav-aba").forEach(btn => {
-                btn.classList.toggle("ativa", btn.dataset.aba === nomeAba);
-            });
-
-            document.querySelectorAll(".secao-conteudo").forEach(secao => {
-                secao.classList.add("hidden");
-            });
-            const alvo = document.getElementById(`secao-${nomeAba}`);
-            if (alvo) alvo.classList.remove("hidden");
-
-            if (nomeAba === "consultar") {
-                renderizarListaAlunos();
-            } else {
-                atualizarSelectsAlunos();
-                if (nomeAba === "gerenciar") renderizarPainelGerenciamento();
-            }
-        }
-
-        function obterAlunosOrdenados() {
-            return [...alunos].sort((a, b) => {
-                const cmpTurma = normalizar(a.turma).localeCompare(normalizar(b.turma));
-                if (cmpTurma !== 0) return cmpTurma;
-                return normalizar(a.nome).localeCompare(normalizar(b.nome));
-            });
+            document.querySelectorAll(".nav-aba").forEach(btn => btn.classList.toggle("ativa", btn.dataset.aba === nomeAba));
+            document.querySelectorAll(".secao-conteudo").forEach(sec => sec.classList.add("hidden"));
+            document.getElementById(`secao-${nomeAba}`).classList.remove("hidden");
+            if (nomeAba === "consultar") renderizarListaAlunos();
+            else { atualizarSelectsAlunos(); if(nomeAba === "gerenciar") renderizarPainelGerenciamento(); }
         }
 
         function atualizarSelectsAlunos() {
-            const selects = [
-                document.getElementById("nota-aluno-select"),
-                document.getElementById("freq-aluno-select"),
-                document.getElementById("ger-aluno-select")
-            ];
-
-            const ordenados = obterAlunosOrdenados();
-
-            selects.forEach(select => {
-                if (!select) return;
-                const valorAnterior = select.value;
-                select.innerHTML = `<option value="">-- Escolha um aluno (${ordenados.length} cadastrado${ordenados.length === 1 ? "" : "s"}) --</option>`;
-
-                ordenados.forEach(aluno => {
+            const selects = [document.getElementById("nota-aluno-select"), document.getElementById("freq-aluno-select"), document.getElementById("ger-aluno-select")];
+            selects.forEach(s => {
+                if(!s) return;
+                const val = s.value;
+                s.innerHTML = `<option value="">-- Escolha um aluno --</option>`;
+                alunos.forEach(a => {
                     const opt = document.createElement("option");
-                    opt.value = String(aluno.id);
-                    opt.textContent = `${aluno.nome} — Turma: ${aluno.turma}`;
-                    select.appendChild(opt);
+                    opt.value = a.id;
+                    opt.textContent = `${a.nome} — Turma: ${a.turma}`;
+                    s.appendChild(opt);
                 });
-
-                if (valorAnterior !== "" && alunos.some(a => String(a.id) === valorAnterior)) {
-                    select.value = valorAnterior;
-                }
+                s.value = val;
             });
-
-            atualizarPreviaMediaNota();
-            atualizarPreviaFrequencia();
-        }
-
-        function encontrarAlunoPorId(idStr) {
-            if (!idStr) return null;
-            return alunos.find(a => String(a.id) === String(idStr)) || null;
         }
 
         async function handleCadastrarAluno(event) {
             event.preventDefault();
+            const nome = document.getElementById("cad-nome").value.trim();
+            const idade = document.getElementById("cad-idade").value;
+            const turma = document.getElementById("cad-turma").value.trim();
 
-            const nome = document.getElementById("cad-nome").value.trim().replace(/\s+/g, " ");
-            const idade = Number(document.getElementById("cad-idade").value);
-            const turma = document.getElementById("cad-turma").value.trim().replace(/\s+/g, " ");
-
-            if (!nome || !/[a-zA-ZÀ-ÿ]/.test(nome)) {
-                mostrarNotificacao("Informe um nome válido.", "erro");
+            if (!validarTextoAlfabetico(nome) || !validarTextoAlfabetico(turma)) {
+                mostrarNotificacao("Nome e Turma não podem conter apenas símbolos, pontos ou vírgulas.", "erro");
                 return;
             }
 
-            try {
-                const resposta = await fetch("/api/alunos", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ nome, idade, turma })
-                });
-                const dados = await resposta.json();
-
-                if (!resposta.ok) {
-                    mostrarNotificacao(dados.erro || "Erro ao cadastrar aluno.", "erro");
-                    return;
-                }
-
-                event.target.reset();
-                await carregarDados();
-                mostrarNotificacao(dados.mensagem, "sucesso");
-            } catch (erro) {
-                mostrarNotificacao("Erro de comunicação com o servidor.", "erro");
-            }
+            const res = await fetch("/api/alunos", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ nome, idade, turma })
+            });
+            const dados = await res.json();
+            if(!res.ok) { mostrarNotificacao(dados.erro, "erro"); return; }
+            event.target.reset();
+            await carregarDados();
+            mostrarNotificacao(dados.mensagem, "sucesso");
         }
 
         function atualizarPreviaMediaNota() {
-            const aluno = encontrarAlunoPorId(document.getElementById("nota-aluno-select").value);
+            const aluno = alunos.find(a => a.id == document.getElementById("nota-aluno-select").value);
             const box = document.getElementById("previa-media-box");
-            if (!aluno) {
-                box.classList.add("hidden");
-                return;
-            }
-
+            if(!aluno) { box.classList.add("hidden"); return; }
             const media = calcularMedia(aluno.notas);
-            const situacao = determinarSituacao(media);
-
             document.getElementById("previa-media-valor").textContent = media === null ? "Sem notas" : media.toFixed(2);
-            const badge = document.getElementById("previa-media-status");
-            badge.textContent = situacao;
-            badge.className = "badge-status " + (
-                media === null ? "badge-sem-notas" :
-                media >= MEDIA_MINIMA ? "badge-aprovado" : "badge-abaixo"
-            );
             box.classList.remove("hidden");
         }
 
         async function handleAdicionarNota(event) {
             event.preventDefault();
+            const alunoId = document.getElementById("nota-aluno-select").value;
+            const descricao = document.getElementById("nota-descricao").value.trim();
+            const valor = document.getElementById("nota-valor").value;
 
-            const aluno = encontrarAlunoPorId(document.getElementById("nota-aluno-select").value);
-            if (!aluno) {
-                mostrarNotificacao("Selecione um aluno válido.", "erro");
+            if (!validarTextoAlfabetico(descricao)) {
+                mostrarNotificacao("A disciplina/descrição precisa conter texto válido e não apenas números ou símbolos.", "erro");
                 return;
             }
 
-            const descricao = document.getElementById("nota-descricao").value.trim().replace(/\s+/g, " ");
-            const valorNota = validarNota(document.getElementById("nota-valor").value);
-
-            if (valorNota === null) {
-                mostrarNotificacao("Digite uma nota válida entre 0 e 10.", "erro");
-                return;
-            }
-
-            try {
-                const resposta = await fetch(`/api/alunos/${aluno.id}/notas`, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ descricao, valor: valorNota })
-                });
-                const dados = await resposta.json();
-
-                if (!resposta.ok) {
-                    mostrarNotificacao(dados.erro || "Erro ao lançar nota.", "erro");
-                    return;
-                }
-
-                document.getElementById("nota-descricao").value = "";
-                document.getElementById("nota-valor").value = "";
-                await carregarDados();
-                mostrarNotificacao("Nota salva no banco com sucesso!", "sucesso");
-            } catch (erro) {
-                mostrarNotificacao("Erro ao salvar nota no servidor.", "erro");
-            }
+            const res = await fetch(`/api/alunos/${alunoId}/notas`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ descricao, valor })
+            });
+            const dados = await res.json();
+            if(!res.ok) { mostrarNotificacao(dados.erro, "erro"); return; }
+            document.getElementById("nota-descricao").value = "";
+            document.getElementById("nota-valor").value = "";
+            await carregarDados();
+            mostrarNotificacao("Nota salva com sucesso!", "sucesso");
         }
 
         function atualizarPreviaFrequencia() {
-            const aluno = encontrarAlunoPorId(document.getElementById("freq-aluno-select").value);
+            const aluno = alunos.find(a => a.id == document.getElementById("freq-aluno-select").value);
             const box = document.getElementById("previa-freq-box");
-            if (!aluno) {
-                box.classList.add("hidden");
-                return;
-            }
-
-            const freq = calcularFrequencia(aluno.frequencia);
-            document.getElementById("previa-freq-texto").textContent = freq.texto;
+            if(!aluno) { box.classList.add("hidden"); return; }
+            document.getElementById("previa-freq-texto").textContent = calcularFrequencia(aluno.frequencia).texto;
             box.classList.remove("hidden");
         }
 
         async function handleRegistrarFrequencia(event) {
             event.preventDefault();
+            const alunoId = document.getElementById("freq-aluno-select").value;
+            const data = document.getElementById("freq-data").value;
+            const situacao = document.querySelector('input[name="freq-situacao"]:checked').value;
 
-            const aluno = encontrarAlunoPorId(document.getElementById("freq-aluno-select").value);
-            if (!aluno) {
-                mostrarNotificacao("Selecione um aluno válido.", "erro");
-                return;
-            }
-
-            const dataAula = document.getElementById("freq-data").value.trim();
-            const situacaoRadio = document.querySelector('input[name="freq-situacao"]:checked');
-            const situacao = situacaoRadio ? situacaoRadio.value : "";
-
-            if (!validarDataISO(dataAula)) {
-                mostrarNotificacao("Data inválida.", "erro");
-                return;
-            }
-
-            try {
-                const resposta = await fetch(`/api/alunos/${aluno.id}/frequencia`, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ data: dataAula, situacao })
-                });
-                const dados = await resposta.json();
-
-                if (!resposta.ok) {
-                    mostrarNotificacao(dados.erro || "Erro ao registrar chamada.", "erro");
-                    return;
-                }
-
-                await carregarDados();
-                mostrarNotificacao("Frequência registrada no banco!", "sucesso");
-            } catch (erro) {
-                mostrarNotificacao("Erro de comunicação com o servidor.", "erro");
-            }
+            const res = await fetch(`/api/alunos/${alunoId}/frequencia`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ data, situacao })
+            });
+            const dados = await res.json();
+            if(!res.ok) { mostrarNotificacao(dados.erro, "erro"); return; }
+            await carregarDados();
+            mostrarNotificacao("Frequência registrada!", "sucesso");
         }
 
         function limparFiltroConsulta() {
@@ -781,276 +487,104 @@
 
         function renderizarListaAlunos() {
             const container = document.getElementById("lista-alunos-container");
-            const filtroChave = normalizar(document.getElementById("filtro-turma").value);
+            const filtro = normalizar(document.getElementById("filtro-turma").value);
 
-            atualizarEstatisticas();
+            document.getElementById("stat-total-alunos").textContent = alunos.length;
+            document.getElementById("stat-aprovados").textContent = alunos.filter(a => { const m = calcularMedia(a.notas); return m !== null && m >= 6.0; }).length;
+            document.getElementById("stat-turmas").textContent = new Set(alunos.map(a => normalizar(a.turma))).size;
 
-            if (alunos.length === 0) {
-                container.innerHTML = `
-                    <div class="col-span-full card-painel p-10 text-center">
-                        <p class="text-3xl mb-2">📚</p>
-                        <h3 class="text-base font-bold text-slate-700">Nenhum aluno cadastrado</h3>
-                    </div>
-                `;
-                return;
-            }
+            let filtrados = alunos;
+            if(filtro) filtrados = alunos.filter(a => normalizar(a.turma).includes(filtro));
 
-            let filtrados = obterAlunosOrdenados();
-            if (filtroChave) {
-                filtrados = filtrados.filter(a => normalizar(a.turma).includes(filtroChave));
-            }
-
-            if (filtrados.length === 0) {
-                container.innerHTML = `
-                    <div class="col-span-full card-painel p-8 text-center">
-                        <p class="text-sm font-medium text-slate-600">Não há alunos nessa turma.</p>
-                    </div>
-                `;
+            if(filtrados.length === 0) {
+                container.innerHTML = `<div class="col-span-full card-painel p-8 text-center text-slate-500">Nenhum aluno encontrado.</div>`;
                 return;
             }
 
             container.innerHTML = filtrados.map(aluno => {
                 const media = calcularMedia(aluno.notas);
-                const situacao = determinarSituacao(media);
                 const freq = calcularFrequencia(aluno.frequencia);
-
-                const badgeClasse =
-                    media === null ? "badge-sem-notas" :
-                    media >= MEDIA_MINIMA ? "badge-aprovado" : "badge-abaixo";
-
-                const notasHtml = aluno.notas.length === 0
-                    ? `<p class="text-xs text-slate-400 italic">Nenhuma nota lançada.</p>`
-                    : `<ul class="space-y-1 mt-1.5">
-                        ${aluno.notas.map(n => `
-                            <li class="flex justify-between text-xs bg-slate-50 px-2.5 py-1.5 rounded border border-slate-100">
-                                <span class="text-slate-700 truncate pr-2">${escaparHTML(n.descricao)}</span>
-                                <span class="font-bold text-slate-900">${n.valor.toFixed(1)}</span>
-                            </li>
-                        `).join("")}
-                       </ul>`;
-
-                const datasOrdenadas = Object.keys(aluno.frequencia || {}).sort().reverse();
-                const chamadasHtml = datasOrdenadas.length === 0
-                    ? `<p class="text-xs text-slate-400 italic">Nenhuma chamada.</p>`
-                    : `<div class="flex flex-wrap gap-1.5 mt-1.5">
-                        ${datasOrdenadas.slice(0, 8).map(data => {
-                            const pres = aluno.frequencia[data] === "P";
-                            return `<span class="text-[11px] px-2 py-0.5 rounded font-medium ${pres ? "bg-green-50 text-green-700 border border-green-200" : "bg-red-50 text-red-700 border border-red-200"}">${data}: ${aluno.frequencia[data]}</span>`;
-                        }).join("")}
-                       </div>`;
-
                 return `
-                    <article class="card-painel p-5 flex flex-col justify-between">
+                    <div class="card-painel p-5 flex flex-col justify-between">
                         <div>
-                            <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
-                                <div>
-                                    <h3 class="font-bold text-base text-slate-800">${escaparHTML(aluno.nome)}</h3>
-                                    <p class="text-xs text-slate-500 mt-0.5">${aluno.idade} anos • Turma: <strong class="text-slate-700">${escaparHTML(aluno.turma)}</strong></p>
-                                </div>
-                                <span class="badge-status ${badgeClasse}">${situacao}</span>
+                            <div class="flex justify-between border-b pb-3">
+                                <div><h3 class="font-bold text-slate-800">${aluno.nome}</h3><p class="text-xs text-slate-500">${aluno.idade} anos • Turma: ${aluno.turma}</p></div>
+                                <span class="badge-status ${media === null ? 'badge-sem-notas' : media >= 6.0 ? 'badge-aprovado' : 'badge-abaixo'}">${determinarSituacao(media)}</span>
                             </div>
-
-                            <div class="grid grid-cols-2 gap-3 my-3 bg-slate-50/80 p-3 rounded-lg border border-slate-100">
-                                <div>
-                                    <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Média Geral</span>
-                                    <span class="text-base font-bold text-slate-800">${media === null ? "Sem notas" : media.toFixed(2)}</span>
-                                </div>
-                                <div>
-                                    <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Frequência</span>
-                                    <span class="text-sm font-semibold text-slate-800">${freq.texto}</span>
-                                </div>
+                            <div class="grid grid-cols-2 gap-3 my-3 bg-slate-50 p-3 rounded-lg text-xs">
+                                <div><span class="text-slate-400 font-semibold block">MÉDIA</span><strong>${media === null ? "Sem notas" : media.toFixed(2)}</strong></div>
+                                <div><span class="text-slate-400 font-semibold block">FREQUÊNCIA</span><strong>${freq.texto}</strong></div>
                             </div>
-
-                            <div class="space-y-3 mt-3">
-                                <div>
-                                    <span class="text-xs font-semibold text-slate-600">Notas (${aluno.notas.length}):</span>
-                                    ${notasHtml}
-                                </div>
-                                <div>
-                                    <span class="text-xs font-semibold text-slate-600">Histórico de Chamada:</span>
-                                    ${chamadasHtml}
-                                </div>
+                            <div class="space-y-1 mt-2">
+                                <span class="text-xs font-semibold text-slate-600">Notas:</span>
+                                ${aluno.notas.length === 0 ? '<p class="text-xs text-slate-400 italic">Nenhuma nota.</p>' : aluno.notas.map(n => `<div class="flex justify-between text-xs bg-slate-50 px-2 py-1 rounded"><span>${n.descricao}</span><strong>${n.valor.toFixed(1)}</strong></div>`).join("")}
                             </div>
                         </div>
-                    </article>
+                    </div>
                 `;
             }).join("");
         }
 
         function renderizarPainelGerenciamento() {
-            const aluno = encontrarAlunoPorId(document.getElementById("ger-aluno-select").value);
+            const aluno = alunos.find(a => a.id == document.getElementById("ger-aluno-select").value);
             const painel = document.getElementById("painel-gerenciamento-detalhes");
+            if(!aluno) { painel.classList.add("hidden"); return; }
 
-            if (!aluno) {
-                painel.classList.add("hidden");
-                return;
-            }
-
-            const listaNotasEl = document.getElementById("ger-lista-notas");
-
-            if (aluno.notas.length === 0) {
-                listaNotasEl.innerHTML = `<p class="text-sm text-slate-500 bg-slate-50 p-4 rounded-lg border border-slate-200">Sem notas.</p>`;
-            } else {
-                listaNotasEl.innerHTML = aluno.notas.map(item => `
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 border border-slate-200 p-3.5 rounded-xl">
-                        <div>
-                            <p class="text-sm font-semibold text-slate-800">${escaparHTML(item.descricao)}</p>
-                            <p class="text-xs text-slate-500">Valor atual: <strong class="text-blue-600 text-sm">${item.valor.toFixed(2)}</strong></p>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button type="button" onclick="abrirModalEditarNota(${item.id})" class="btn-secundario text-xs py-1.5 px-3">Corrigir</button>
-                            <button type="button" onclick="confirmarRemocaoNota(${item.id})" class="bg-red-100 hover:bg-red-200 text-red-700 font-semibold text-xs py-1.5 px-3 rounded-lg transition cursor-pointer">Remover</button>
-                        </div>
-                    </div>
-                `).join("");
-            }
-
+            const listaNotas = document.getElementById("ger-lista-notas");
+            listaNotas.innerHTML = aluno.notas.length === 0 ? '<p class="text-sm text-slate-500">Sem notas.</p>' : aluno.notas.map(n => `
+                <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl border">
+                    <div><p class="text-sm font-semibold">${n.descricao}</p><p class="text-xs text-blue-600">Valor: ${n.valor.toFixed(2)}</p></div>
+                    <div class="flex gap-2"><button type="button" onclick="abrirModalEditarNota(${n.id})" class="btn-secundario text-xs py-1 px-3">Corrigir</button><button type="button" onclick="confirmarRemocaoNota(${n.id})" class="bg-red-100 text-red-700 text-xs py-1 px-3 rounded-lg font-semibold">Remover</button></div>
+                </div>
+            `).join("");
             painel.classList.remove("hidden");
         }
 
         function abrirModalEditarNota(notaId) {
-            const aluno = encontrarAlunoPorId(document.getElementById("ger-aluno-select").value);
-            if (!aluno) return;
-            const notaAtual = aluno.notas.find(n => n.id === notaId);
-            if (!notaAtual) return;
-
             idNotaEmEdicao = notaId;
-            document.getElementById("modal-nota-descricao").textContent = `${aluno.nome} — ${notaAtual.descricao}`;
-            document.getElementById("modal-nota-input").value = String(notaAtual.valor).replace(".", ",");
-
-            const modal = document.getElementById("modal-editar-nota");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
+            document.getElementById("modal-editar-nota").classList.remove("hidden");
+            document.getElementById("modal-editar-nota").classList.add("flex");
         }
-
         function fecharModalEditarNota() {
             document.getElementById("modal-editar-nota").classList.add("hidden");
             document.getElementById("modal-editar-nota").classList.remove("flex");
-            idNotaEmEdicao = null;
         }
-
         async function salvarEdicaoNota() {
-            if (idNotaEmEdicao === null) return;
-            const novaNota = validarNota(document.getElementById("modal-nota-input").value);
-            if (novaNota === null) {
-                mostrarNotificacao("Digite uma nota válida entre 0 e 10.", "erro");
-                return;
-            }
-
-            try {
-                const resposta = await fetch(`/api/notas/${idNotaEmEdicao}`, {
-                    method: "PUT",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ valor: novaNota })
-                });
-
-                if (!resposta.ok) {
-                    mostrarNotificacao("Erro ao atualizar nota.", "erro");
-                    return;
-                }
-
-                fecharModalEditarNota();
-                await carregarDados();
-                renderizarPainelGerenciamento();
-                mostrarNotificacao("Nota corrigida no banco!", "sucesso");
-            } catch (erro) {
-                mostrarNotificacao("Erro de comunicação com o servidor.", "erro");
-            }
+            const valor = document.getElementById("modal-nota-input").value;
+            const res = await fetch(`/api/notas/${idNotaEmEdicao}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ valor })
+            });
+            if(res.ok) { fecharModalEditarNota(); await carregarDados(); renderizarPainelGerenciamento(); mostrarNotificacao("Nota atualizada!"); }
         }
 
         function confirmarRemocaoNota(notaId) {
-            const aluno = encontrarAlunoPorId(document.getElementById("ger-aluno-select").value);
-            if (!aluno) return;
-            const nota = aluno.notas.find(n => n.id === notaId);
-            if (!nota) return;
-
-            abrirModalConfirmacao(
-                "Remover Nota",
-                `Deseja realmente remover a nota "${nota.descricao}"?`,
-                async () => {
-                    const resposta = await fetch(`/api/notas/${notaId}`, { method: "DELETE" });
-                    if (resposta.ok) {
-                        await carregarDados();
-                        renderizarPainelGerenciamento();
-                        mostrarNotificacao("Nota removida.", "sucesso");
-                    }
-                }
-            );
+            abrirModalConfirmacao("Remover Nota", "Deseja remover esta nota?", async () => {
+                await fetch(`/api/notas/${notaId}`, { method: "DELETE" });
+                await carregarDados(); renderizarPainelGerenciamento(); mostrarNotificacao("Nota removida.");
+            });
         }
-
         function abrirModalConfirmacaoRemoverAluno() {
-            const aluno = encontrarAlunoPorId(document.getElementById("ger-aluno-select").value);
-            if (!aluno) return;
-
-            abrirModalConfirmacao(
-                "Remover Aluno",
-                `Tem certeza que quer remover ${aluno.nome}?`,
-                async () => {
-                    const resposta = await fetch(`/api/alunos/${aluno.id}`, { method: "DELETE" });
-                    if (resposta.ok) {
-                        await carregarDados();
-                        document.getElementById("painel-gerenciamento-detalhes").classList.add("hidden");
-                        mostrarNotificacao("Aluno removido com sucesso!", "sucesso");
-                    }
-                }
-            );
+            const alunoId = document.getElementById("ger-aluno-select").value;
+            abrirModalConfirmacao("Remover Aluno", "Tem certeza?", async () => {
+                await fetch(`/api/alunos/${alunoId}`, { method: "DELETE" });
+                await carregarDados(); document.getElementById("painel-gerenciamento-detalhes").classList.add("hidden"); mostrarNotificacao("Aluno removido.");
+            });
         }
-
-        function abrirModalConfirmacao(titulo, mensagem, callbackConfirmar) {
+        function abrirModalConfirmacao(titulo, msg, cb) {
             document.getElementById("modal-titulo").textContent = titulo;
-            document.getElementById("modal-mensagem").textContent = mensagem;
-            acaoConfirmacaoPendente = callbackConfirmar;
-
-            const modal = document.getElementById("modal-confirmacao");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
+            document.getElementById("modal-mensagem").textContent = msg;
+            acaoConfirmacaoPendente = cb;
+            document.getElementById("modal-confirmacao").classList.remove("hidden");
+            document.getElementById("modal-confirmacao").classList.add("flex");
         }
-
-        function fecharModalConfirmacao() {
-            document.getElementById("modal-confirmacao").classList.add("hidden");
-            document.getElementById("modal-confirmacao").classList.remove("flex");
-            acaoConfirmacaoPendente = null;
-        }
-
-        document.getElementById("modal-btn-confirmar").addEventListener("click", async () => {
-            if (typeof acaoConfirmacaoPendente === "function") {
-                await acaoConfirmacaoPendente();
-            }
-            fecharModalConfirmacao();
-        });
-
-        function atualizarEstatisticas() {
-            document.getElementById("stat-total-alunos").textContent = alunos.length;
-
-            const aprovados = alunos.filter(a => {
-                const m = calcularMedia(a.notas);
-                return m !== null && m >= MEDIA_MINIMA;
-            }).length;
-            document.getElementById("stat-aprovados").textContent = aprovados;
-
-            const turmasUnicas = new Set(alunos.map(a => normalizar(a.turma)));
-            document.getElementById("stat-turmas").textContent = turmasUnicas.size;
-        }
-
-        function escaparHTML(texto) {
-            const div = document.createElement("div");
-            div.textContent = texto;
-            return div.innerHTML;
-        }
-
-        function atualizarInterfaceCompleta() {
-            atualizarSelectsAlunos();
-            renderizarListaAlunos();
-        }
+        function fecharModalConfirmacao() { document.getElementById("modal-confirmacao").classList.add("hidden"); document.getElementById("modal-confirmacao").classList.remove("flex"); }
+        document.getElementById("modal-btn-confirmar").addEventListener("click", async () => { if(acaoConfirmacaoPendente) await acaoConfirmacaoPendente(); fecharModalConfirmacao(); });
 
         window.addEventListener("DOMContentLoaded", () => {
-            carregarDados();
-
-            const hoje = new Date();
-            const yyyy = hoje.getFullYear();
-            const mm = String(hoje.getMonth() + 1).padStart(2, "0");
-            const dd = String(hoje.getDate()).padStart(2, "0");
-            document.getElementById("freq-data").value = `${yyyy}-${mm}-${dd}`;
+            verificarSessao();
+            document.getElementById("freq-data").value = new Date().toISOString().split("T")[0];
         });
     </script>
 </body>

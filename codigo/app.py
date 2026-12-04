@@ -1,13 +1,18 @@
 import os
+import re
 import sqlite3
 import unicodedata
-from flask import Flask, jsonify, request, render_template
+from flask import Flask, jsonify, request, render_template, session
+from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(
     __name__,
     static_folder="../interface",
     static_url_path="/interface"
 )
+
+# ATENÇÃO: Defina uma chave secreta segura para as sessões em produção
+app.secret_key = os.environ.get("SECRET_KEY", "chave-secreta-escolar-super-segura")
 
 MEDIA_MINIMA = 6.0
 DB_PATH = os.path.join(os.path.dirname(__file__), "..", "banco_de_dados", "escola.db")
@@ -24,6 +29,15 @@ def inicializar_banco():
     os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
     conn = conectar_db()
     cursor = conn.cursor()
+
+    # Tabela de Professores (Autenticação e Recuperação)
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS professores (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            usuario TEXT UNIQUE NOT NULL,
+            senha TEXT NOT NULL
+        )
+    """)
 
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS alunos (
@@ -70,6 +84,81 @@ def normalizar(texto):
     return sem_acentos.casefold()
 
 
+def validar_texto_alfanumerico(texto):
+    """Garante que o texto contém letras reais e não apenas símbolos, pontos, vírgulas ou números."""
+    if not texto:
+        return False
+    # Remove espaços e pontuações comuns para checar se sobram letras
+    limpo = re.sub(r'[\s.,\-_/\\()]+', '', texto)
+    if not limpo or limpo.isdigit():
+        return False
+    # Precisa ter pelo menos algum caractere alfabético
+    return any(c.isalpha() for c in texto)
+
+
+# --- ROTAS DE AUTENTICAÇÃO ---
+
+@app.route("/api/auth/registrar", methods=["POST"])
+def registrar_professor():
+    dados = request.json or {}
+    usuario = dados.get("usuario", "").strip()
+    senha = dados.get("senha", "").strip()
+
+    if not usuario or not senha:
+        return jsonify({"erro": "Usuário e senha são obrigatórios."}), 400
+
+    if len(senha) < 4:
+        return jsonify({"erro": "A senha deve ter pelo menos 4 caracteres."}), 400
+
+    conn = conectar_db()
+    cursor = conn.cursor()
+    try:
+        senha_hash = generate_password_hash(senha)
+        cursor.execute("INSERT INTO professores (usuario, senha) VALUES (?, ?)", (usuario, senha_hash))
+        conn.commit()
+    except sqlite3.IntegrityError:
+        conn.close()
+        return jsonify({"erro": "Este nome de usuário já está cadastrado."}), 400
+    
+    conn.close()
+    return jsonify({"mensagem": "Professor cadastrado com sucesso!"})
+
+
+@app.route("/api/auth/login", methods=["POST"])
+def login_professor():
+    dados = request.json or {}
+    usuario = dados.get("usuario", "").strip()
+    senha = dados.get("senha", "").strip()
+
+    conn = conectar_db()
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM professores WHERE usuario = ?", (usuario,))
+    prof = cursor.fetchone()
+    conn.close()
+
+    if not prof or not check_password_hash(prof["senha"], senha):
+        return jsonify({"erro": "Usuário ou senha incorretos."}), 401
+
+    session["professor_id"] = prof["id"]
+    session["usuario"] = prof["usuario"]
+    return jsonify({"mensagem": "Login realizado com sucesso!"})
+
+
+@app.route("/api/auth/logout", methods=["POST"])
+def logout_professor():
+    session.clear()
+    return jsonify({"mensagem": "Logout realizado com sucesso!"})
+
+
+@app.route("/api/auth/verificar", methods=["GET"])
+def verificar_sessao():
+    if "professor_id" in session:
+        return jsonify({"autenticado": True, "usuario": session["usuario"]})
+    return jsonify({"autenticado": False}), 401
+
+
+# --- ROTAS PRINCIPAIS (Protegidas) ---
+
 @app.route("/")
 def index():
     return render_template("index.html")
@@ -77,6 +166,9 @@ def index():
 
 @app.route("/api/alunos", methods=["GET"])
 def listar_alunos():
+    if "professor_id" not in session:
+        return jsonify({"erro": "Acesso não autorizado. Faça login."}), 401
+
     conn = conectar_db()
     cursor = conn.cursor()
 
@@ -108,13 +200,25 @@ def listar_alunos():
 
 @app.route("/api/alunos", methods=["POST"])
 def cadastrar_aluno():
-    dados = request.json
+    if "professor_id" not in session:
+        return jsonify({"erro": "Acesso não autorizado."}), 401
+
+    dados = request.json or {}
     nome = " ".join(str(dados.get("nome", "")).split())
     idade = dados.get("idade")
     turma = " ".join(str(dados.get("turma", "")).split())
 
     if not nome or not turma or idade is None:
         return jsonify({"erro": "Preencha todos os campos obrigatórios."}), 400
+
+    # Validação rigorosa contra pontuações excessivas ou caracteres inválidos
+    if not validar_texto_alfanumerico(nome) or not validar_texto_alfanumerico(turma):
+        return jsonify({"erro": "Nome e Turma devem conter letras válidas e não apenas símbolos, pontos ou vírgulas."}), 400
+
+    try:
+        idade_int = int(idade)
+    except (ValueError, TypeError):
+        return jsonify({"erro": "Idade inválida."}), 400
 
     conn = conectar_db()
     cursor = conn.cursor()
@@ -127,7 +231,7 @@ def cadastrar_aluno():
 
     cursor.execute(
         "INSERT INTO alunos (nome, idade, turma) VALUES (?, ?, ?)",
-        (nome, int(idade), turma)
+        (nome, idade_int, turma)
     )
     conn.commit()
     novo_id = cursor.lastrowid
@@ -141,6 +245,9 @@ def cadastrar_aluno():
 
 @app.route("/api/alunos/<int:aluno_id>", methods=["DELETE"])
 def remover_aluno(aluno_id):
+    if "professor_id" not in session:
+        return jsonify({"erro": "Acesso não autorizado."}), 401
+
     conn = conectar_db()
     cursor = conn.cursor()
     cursor.execute("DELETE FROM alunos WHERE id = ?", (aluno_id,))
@@ -151,18 +258,30 @@ def remover_aluno(aluno_id):
 
 @app.route("/api/alunos/<int:aluno_id>/notas", methods=["POST"])
 def adicionar_nota(aluno_id):
-    dados = request.json
+    if "professor_id" not in session:
+        return jsonify({"erro": "Acesso não autorizado."}), 401
+
+    dados = request.json or {}
     descricao = " ".join(str(dados.get("descricao", "")).split())
     valor = dados.get("valor")
 
     if not descricao or valor is None:
         return jsonify({"erro": "Descrição e valor da nota são obrigatórios."}), 400
 
+    # Validação para impedir que a descrição/disciplina seja apenas números
+    if not validar_texto_alfanumerico(descricao):
+        return jsonify({"erro": "A disciplina/descrição não pode conter apenas números ou símbolos."}), 400
+
+    try:
+        valor_float = float(str(valor).replace(",", "."))
+    except ValueError:
+        return jsonify({"erro": "Valor da nota inválido."}), 400
+
     conn = conectar_db()
     cursor = conn.cursor()
     cursor.execute(
         "INSERT INTO notas (aluno_id, descricao, valor) VALUES (?, ?, ?)",
-        (aluno_id, descricao, float(valor))
+        (aluno_id, descricao, valor_float)
     )
     conn.commit()
     conn.close()
@@ -171,15 +290,23 @@ def adicionar_nota(aluno_id):
 
 @app.route("/api/notas/<int:nota_id>", methods=["PUT"])
 def editar_nota(nota_id):
-    dados = request.json
+    if "professor_id" not in session:
+        return jsonify({"erro": "Acesso não autorizado."}), 401
+
+    dados = request.json or {}
     valor = dados.get("valor")
 
     if valor is None:
         return jsonify({"erro": "Informe o novo valor da nota."}), 400
 
+    try:
+        valor_float = float(str(valor).replace(",", "."))
+    except ValueError:
+        return jsonify({"erro": "Valor da nota inválido."}), 400
+
     conn = conectar_db()
     cursor = conn.cursor()
-    cursor.execute("UPDATE notas SET valor = ? WHERE id = ?", (float(valor), nota_id))
+    cursor.execute("UPDATE notas SET valor = ? WHERE id = ?", (valor_float, nota_id))
     conn.commit()
     conn.close()
     return jsonify({"mensagem": "Nota corrigida com sucesso!"})
@@ -187,6 +314,9 @@ def editar_nota(nota_id):
 
 @app.route("/api/notas/<int:nota_id>", methods=["DELETE"])
 def remover_nota(nota_id):
+    if "professor_id" not in session:
+        return jsonify({"erro": "Acesso não autorizado."}), 401
+
     conn = conectar_db()
     cursor = conn.cursor()
     cursor.execute("DELETE FROM notas WHERE id = ?", (nota_id,))
@@ -197,7 +327,10 @@ def remover_nota(nota_id):
 
 @app.route("/api/alunos/<int:aluno_id>/frequencia", methods=["POST"])
 def registrar_frequencia(aluno_id):
-    dados = request.json
+    if "professor_id" not in session:
+        return jsonify({"erro": "Acesso não autorizado."}), 401
+
+    dados = request.json or {}
     data = dados.get("data", "").strip()
     situacao = dados.get("situacao", "").strip()
 
